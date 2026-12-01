@@ -96,3 +96,13 @@ body{background:#003f55;color:#f4f8fb}
  .hero-foot{left:7vw;right:7vw}
  .nav nav{background:#00384d}
 }
+
+
+/* Center the supplied transparent brand artwork in the hero */
+.hero{display:flex;flex-direction:column;align-items:center}
+.hero>.eyebrow{align-self:flex-start}
+.hero-logo-wrap{width:100%;flex:1;min-height:300px;display:flex;align-items:center;justify-content:center;position:relative;z-index:3;margin:8px auto 18px}
+.hero-logo{display:block;width:min(74vw,720px);max-height:470px;height:auto;object-fit:contain;filter:drop-shadow(0 16px 24px #00293c99)}
+.hero-bottom{width:100%;flex:0 0 auto}
+@media(max-width:800px){.hero-logo-wrap{min-height:250px;margin:8px auto 15px}.hero-logo{width:min(88vw,560px);max-height:340px}}
+@media(max-width:420px){.hero-logo-wrap{min-height:220px}.hero-logo{width:92vw}}
