@@ -176,3 +176,14 @@ main{background:radial-gradient(ellipse at 50% -15%,rgba(0,177,220,.16),transpar
  .hero{background:radial-gradient(ellipse at 50% 42%,rgba(0,143,183,.22),transparent 48%),#05090e}
  .info-content{margin:25px 5vw 0;padding:45px 7vw;border-radius:20px}
 }
+
+
+/* Compact header brand mark — keep the hero artwork large */
+.nav .brand{min-width:0;min-height:0;width:48px;height:48px;flex:0 0 48px}
+.nav .brand img{display:block;width:44px;height:44px;max-width:44px;max-height:44px;object-fit:contain}
+.info-nav .brand{width:48px;height:48px;flex:0 0 48px}
+@media(max-width:800px){
+ .nav .brand{width:44px;height:44px;flex-basis:44px}
+ .nav .brand img{width:40px;height:40px;max-width:40px;max-height:40px}
+ .info-nav .brand{width:44px;height:44px;flex-basis:44px}
+}
