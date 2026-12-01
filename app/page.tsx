@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 const services = [
   { n: "01", title: "Brand identity", desc: "Distinctive visual systems that give ambitious brands a clear point of view." },
   { n: "02", title: "Digital experiences", desc: "Thoughtful websites and interfaces that turn first impressions into action." },
@@ -11,6 +12,21 @@ const projects = [
   { name: "Independent identities", type: "Branding · Visual systems", year: "2025", tone: "project-three" }
 ];
 export default function Home() {
+  useEffect(() => {
+    document.documentElement.classList.add("motion-ready");
+    const targets = document.querySelectorAll("main > section:not(.hero), .service, .approach-grid article, .project, .footer > *");
+    targets.forEach((el) => el.classList.add("reveal-up"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -45px 0px" });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
   return <main>
     <header className="nav"><a className="brand" href="/" aria-label="Relax Studio home"><img src="/logo.png" alt="Relax Studio" /></a><nav><a href="#services">Services</a><a href="#work">Selected work</a><a href="/about">About</a><a href="/contact" className="nav-cta">Let’s talk <span>↗</span></a></nav><button className="menu" aria-label="Open menu" onClick={() => document.body.classList.toggle("menu-open")}>☰</button></header>
     <section className="hero"><div className="hero-grid"></div><div className="hero-logo-wrap"><div className="hero-aura" aria-hidden="true"></div><span className="tool-mark tool-ps" aria-label="Adobe Photoshop">Ps</span><span className="tool-mark tool-ai" aria-label="Adobe Illustrator">Ai</span><span className="tool-mark tool-pr" aria-label="Adobe Premiere Pro">Pr</span><span className="tool-mark tool-ae" aria-label="Adobe After Effects">Ae</span><img className="hero-logo" src="/logo.png" alt="Relax Studio" /></div><div className="hero-bottom"><p>Creative ideas. Distinctive design. Digital experiences that make your brand impossible to ignore.</p><div className="hero-index">CREATIVITY WITH<br/>A LITTLE MORE INTENT.</div></div><div className="hero-orb"><div className="orb-inner">R<span>✳</span>S</div></div></section>
