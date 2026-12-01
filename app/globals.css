@@ -187,3 +187,18 @@ main{background:radial-gradient(ellipse at 50% -15%,rgba(0,177,220,.16),transpar
  .nav .brand img{width:40px;height:40px;max-width:40px;max-height:40px}
  .info-nav .brand{width:44px;height:44px;flex-basis:44px}
 }
+
+
+/* Refined hero logo scale and spacing */
+.hero-logo-wrap{min-height:0;flex:1;margin:0 auto 28px}
+.hero-logo{width:min(82vw,540px);max-height:360px;filter:drop-shadow(0 16px 34px #000b) drop-shadow(0 0 24px #00c8ef20)}
+.hero-bottom{gap:32px}
+.hero-bottom p{max-width:460px}
+@media(max-width:800px){
+ .hero-logo-wrap{min-height:0;margin:0 auto 24px}
+ .hero-logo{width:86vw;max-height:300px}
+ .hero-bottom{gap:20px}
+}
+@media(max-width:420px){
+ .hero-logo{width:88vw;max-height:250px}
+}
