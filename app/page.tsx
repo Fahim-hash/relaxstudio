@@ -1,3 +1,4 @@
+"use client";
 const services = [
   { n: "01", title: "Brand identity", desc: "Distinctive visual systems that give ambitious brands a clear point of view." },
   { n: "02", title: "Digital experiences", desc: "Thoughtful websites and interfaces that turn first impressions into action." },
